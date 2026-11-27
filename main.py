@@ -2,9 +2,14 @@
 """Read line.txt and write its exact contents to entry.txt in the output directory."""
 
 import os
+from pathlib import Path
+
+# Locate line.txt relative to this script's directory (not the CWD)
+script_dir = Path(__file__).resolve().parent
+line_path = script_dir / "line.txt"
 
 # Read the thank-you text from line.txt (UTF-8 encoded)
-with open('line.txt', 'r', encoding='utf-8') as f:
+with open(line_path, 'r', encoding='utf-8') as f:
     content = f.read()
 
 # Determine output directory: honour MAKEFUN_OUTPUT_DIR env var, default to /output
